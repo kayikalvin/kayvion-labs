@@ -38,6 +38,8 @@ export default async function handler(req, res) {
   const notifyTo = process.env.NOTIFY_TO || process.env.GMAIL_USER;
 
   try {
+    // Owner notification — the critical delivery. If this fails, the
+    // submission is treated as failed so the visitor retries.
     await transporter.sendMail({
       from: `"Kayvion Labs" <${process.env.GMAIL_USER}>`,
       to: notifyTo,
@@ -46,6 +48,20 @@ export default async function handler(req, res) {
       html: buildEmailHtml({ name, email, service, message }),
       text: buildEmailText({ name, email, service, message }), // plain-text fallback
     });
+
+    // Client confirmation — best-effort. A visitor who typo'd their email
+    // (or used a throwaway address) shouldn't fail the whole submission.
+    try {
+      await transporter.sendMail({
+        from: `"Kayvion Labs" <${process.env.GMAIL_USER}>`,
+        to: email,
+        subject: "Message received — Kayvion Labs",
+        html: buildClientConfirmationHtml({ name, email, service, message }),
+        text: buildClientConfirmationText({ name, email, service, message }),
+      });
+    } catch (confirmError) {
+      console.error("Client confirmation send error:", confirmError);
+    }
 
     return res.status(200).json({ success: true });
   } catch (error) {
@@ -188,6 +204,125 @@ function buildEmailHtml({ name, email, service, message }) {
             <td style="padding: 20px 40px; border-top: 1px solid ${border}; background-color: ${bgAlt};">
               <p style="margin: 0; font-family: Helvetica, Arial, sans-serif; font-size: 12px; color: ${muted}; text-align: center;">
                 Sent automatically from the contact form on kayvionlabs.com
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>
+  `;
+}
+
+/* ─── CLIENT CONFIRMATION ───────────────────────────────────────────────────
+   Auto-reply sent to the visitor so they know the inquiry landed. Same
+   table-based, inline-styled approach as the owner notification. */
+function buildClientConfirmationText({ name, email, service }) {
+  return [
+    "Message received — Kayvion Labs",
+    "",
+    `Hi ${name},`,
+    "",
+    `Thanks for reaching out${service ? ` about ${service}` : ""}. We've received your message and will be in touch within one business day.`,
+    "",
+    "Name: " + name,
+    "Email: " + email,
+    "Service: " + (service || "Not specified"),
+    "",
+    "If you'd like to get in touch sooner, email us directly at info@kayvionlabs.com.",
+    "",
+    "— The Kayvion Labs team",
+  ].join("\n");
+}
+
+function buildClientConfirmationHtml({ name, service }) {
+  const ink = "#1A1A1A";
+  const muted = "#8F8C83";
+  const border = "#D9D5CE";
+  const bgAlt = "#F2F1ED";
+  const accent = "#2255FF";
+  const white = "#FFFFFF";
+  const first = name.split(" ")[0];
+
+  return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Message received</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: ${bgAlt}; font-family: Helvetica, Arial, sans-serif;">
+
+  <!-- Preheader (hidden preview text in inbox list) -->
+  <div style="display: none; max-height: 0; overflow: hidden; mso-hide: all;">
+    Thanks, ${escapeHtml(first)} — we received your message and will be in touch.
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: ${bgAlt}; padding: 40px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 560px; background-color: ${white}; border-radius: 16px; overflow: hidden; border: 1px solid ${border};">
+
+          <!-- Header band -->
+          <tr>
+            <td style="background-color: ${ink}; padding: 32px 40px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td>
+                    <span style="font-family: Helvetica, Arial, sans-serif; font-size: 19px; font-weight: 700; color: ${white}; letter-spacing: -0.3px;">
+                      Kayvion<span style="color: ${accent};">Labs</span>
+                    </span>
+                  </td>
+                  <td align="right">
+                    <span style="font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4);">
+                      Message received
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding: 40px;">
+              <p style="margin: 0 0 6px 0; font-family: Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: ${muted};">
+                Contact form submission
+              </p>
+              <h1 style="margin: 0 0 24px 0; font-family: Helvetica, Arial, sans-serif; font-size: 24px; font-weight: 700; letter-spacing: -0.5px; color: ${ink}; line-height: 1.25;">
+                Thanks, ${escapeHtml(first)}. Message received.
+              </h1>
+
+              <p style="margin: 0 0 28px 0; font-family: Helvetica, Arial, sans-serif; font-size: 15px; color: ${ink}; line-height: 1.65;">
+                We've received your inquiry${service ? ` about <strong>${escapeHtml(service)}</strong>` : ""}. A member of our team will reply within one business day.
+              </p>
+
+              <div style="background-color: ${bgAlt}; border: 1px solid ${border}; border-radius: 12px; padding: 20px 24px; margin-bottom: 28px;">
+                <p style="margin: 0 0 8px 0; font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: ${muted};">
+                  What we received
+                </p>
+                <p style="margin: 0; font-family: Helvetica, Arial, sans-serif; font-size: 15px; color: ${ink}; line-height: 1.65;">
+                  Name: <strong>${escapeHtml(name)}</strong><br />
+                  Service: <strong>${escapeHtml(service || "Not specified")}</strong>
+                </p>
+              </div>
+
+              <p style="margin: 0; font-family: Helvetica, Arial, sans-serif; font-size: 14px; color: ${muted}; line-height: 1.6;">
+                Need to get in touch sooner? Email us directly at <a href="mailto:info@kayvionlabs.com" style="color: ${accent}; text-decoration: none;">info@kayvionlabs.com</a>.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding: 20px 40px; border-top: 1px solid ${border}; background-color: ${bgAlt};">
+              <p style="margin: 0; font-family: Helvetica, Arial, sans-serif; font-size: 12px; color: ${muted}; text-align: center;">
+                Kayvion Labs · Nairobi, Kenya · Remote worldwide
               </p>
             </td>
           </tr>
