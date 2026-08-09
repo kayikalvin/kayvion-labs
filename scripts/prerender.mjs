@@ -44,7 +44,7 @@ const MIME_TYPES = {
   '.woff2':'font/woff2',
 };
 
-async function startServer(port = 3456) {
+async function startServer(port = 3456, cleanIndex) {
   const server = createServer(async (req, res) => {
     let filePath = req.url === '/' ? '/index.html' : req.url;
     filePath = join(DIST, filePath);
@@ -79,11 +79,13 @@ async function startServer(port = 3456) {
       } catch {}
     }
 
-    // SPA fallback for routes (no extension, or .html)
+    // SPA fallback for routes (no extension, or .html).
+    // Use the clean build shell, NOT dist/index.html (which prerender overwrites
+    // with the home page's fully-rendered HTML — leaking its <title>/<meta> into
+    // every other prerendered route).
     if (!extname(filePath) || extname(filePath) === '.html') {
-      const fallback = await readFile(join(DIST, 'index.html'));
       res.writeHead(200, { 'Content-Type': 'text/html' });
-      res.end(fallback);
+      res.end(cleanIndex);
       return;
     }
 
@@ -99,7 +101,11 @@ async function startServer(port = 3456) {
 }
 
 async function prerender() {
-  const { server, url } = await startServer(3456);
+  // Capture the clean SPA shell BEFORE the loop overwrites dist/index.html with
+  // the fully-rendered home page. Used as the fallback so every route is rendered
+  // from the same pristine shell (no leaked home <title>/<meta> tags).
+  const cleanIndex = await readFile(join(DIST, 'index.html'), 'utf-8');
+  const { server, url } = await startServer(3456, cleanIndex);
 
   // 👇 Vercel‑safe launch: no sandbox, no setuid
   const browser = await puppeteer.launch({
@@ -153,7 +159,7 @@ async function prerender() {
       console.log(`Saved: ${outPath}`);
     } catch (err) {
       console.error(`Failed to prerender ${route}:`, err.message);
-      const fallbackHtml = await readFile(join(DIST, 'index.html'), 'utf-8');
+      const fallbackHtml = cleanIndex;
       const outPath =
         route === '/'
           ? join(DIST, 'index.html')

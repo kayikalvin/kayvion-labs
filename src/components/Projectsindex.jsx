@@ -28,6 +28,11 @@ import eleventhImg from '../assets/eleventh.png';
 import gymImg from '../assets/gym.png';
 import somanasiImg  from '../assets/somanasi.png';
 import digimagicImg   from '../assets/sonar.png';
+import agapeImg from '../assets/agape.png';
+import askFortransportImg from '../assets/askfortransportnairobi.png';
+import jbmImg from '../assets/jbm logistics.png';
+import transportImg from '../assets/transportandlogistics.png';
+import harringtonImg from '../assets/harrington.png';
 
 
 
@@ -141,6 +146,11 @@ const PROJECT_IMAGES = {
   "matakiri-admin-dashboard-content-management-system": matakiriadminImg,
   "dantra-limited-fmcg-distributor-website": dantraImg,
   "sonar-rock-vs-mine-ui": sonarImg,
+  "transport-logistics-freight-company-website": transportImg,
+  "agape-transport-logistics-company-corporate-website": agapeImg,
+  "ask-for-transport-nairobi-booking-service-platform": askFortransportImg,
+  "jbm-logistics-corporate-website": jbmImg,
+  "harrington-cole-llp-legal-services-website": harringtonImg,
 };
 
 export const PROJECTS = RAW_PROJECTS.map((p, i) => {
