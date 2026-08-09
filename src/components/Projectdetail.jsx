@@ -35,6 +35,7 @@ import askFortransportImg from "../assets/askfortransportnairobi.png";
 import jbmImg from "../assets/jbm logistics.png";
 import transportImg from "../assets/transportandlogistics.png";
 import harringtonImg from "../assets/harrington.png";
+import lumenImg from "../assets/lumen.png";
 
 // ── Project image lookup ──
 const PROJECT_IMAGES = {
@@ -53,6 +54,7 @@ const PROJECT_IMAGES = {
   "ask-for-transport-nairobi-booking-service-platform": askFortransportImg,
   "jbm-logistics-corporate-website": jbmImg,
   "harrington-cole-llp-legal-services-website": harringtonImg,
+  "lumen-estates-real-estate-website": lumenImg,
 };
 
 /* ─── TOKENS ──────────────────────────────────────────────────────────────── */

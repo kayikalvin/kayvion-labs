@@ -32,6 +32,181 @@ export const RAW_PROJECTS = [
   //   ],
   //   sector: "Real Estate",
   // },
+
+  {
+    title: "Harrington & Cole LLP - Legal Services Website",
+    type: "Corporate Website",
+    description:
+      "Professional website for Harrington & Cole LLP, a law firm offering legal services. Showcases practice areas, attorney profiles, and client consultation options with a polished, trust-focused design.",
+    tech: [
+      "React",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Lucide Icons",
+      "shadcn/ui",
+      "Vite",
+      "Vercel",
+    ],
+    code: "https://github.com/kayikalvin/harrington-and-cole",
+    url: "https://harringtom-and-cole.vercel.app/",
+    features: [
+      "Practice area showcase",
+      "Attorney/team profiles",
+      "Consultation request / contact form",
+      "Trust-focused, professional UI",
+      "Fully responsive design",
+    ],
+    challenges: [
+      "Establishing credibility and authority through design for a legal audience",
+      "Presenting practice areas clearly without overwhelming visitors",
+      "Balancing formal tone with an approachable, modern interface",
+    ],
+    sector: "Legal Services",
+  },
+  {
+    title: "Transport & Logistics - Freight Company Website",
+    type: "Corporate Website",
+    description:
+      "Corporate website for a transport and logistics company, showcasing freight services, fleet capabilities, and shipment solutions with a modern, service-focused React interface.",
+    tech: [
+      "React",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Lucide Icons",
+      "shadcn/ui",
+      "Vite",
+      "Vercel",
+    ],
+    code: "https://github.com/kayikalvin/transport-and-logistics",
+    url: "https://transport-and-logistics-liart.vercel.app/",
+    features: [
+      "Service showcase (freight, haulage, warehousing)",
+      "Fleet/capability overview",
+      "Quote request or inquiry form",
+      "Mobile-responsive, industrial-professional UI",
+    ],
+    challenges: [
+      "Communicating logistics capabilities clearly to a B2B audience",
+      "Designing a UI that conveys reliability and scale",
+      "Structuring service information for quick scanning by procurement teams",
+    ],
+    sector: "Transport & Logistics",
+  },
+  {
+    title: "Agape Transport & Logistics Company - Corporate Website",
+    type: "Corporate Website",
+    description:
+      "Website for Agape Transport & Logistics Company, presenting the firm's transport, freight, and logistics services with a professional, client-facing design.",
+    tech: [
+      "React",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Lucide Icons",
+      "shadcn/ui",
+      "Vite",
+      "Vercel",
+    ],
+    code: "https://github.com/kayikalvin/agape-transport-logistics",
+    url: "https://agape-transport-logistics-company.vercel.app/",
+    features: [
+      "Company overview and mission",
+      "Service listings (transport, logistics, freight)",
+      "Contact/inquiry section",
+      "Responsive, professional design",
+    ],
+    challenges: [
+      "Differentiating the brand within a crowded logistics sector",
+      "Presenting service offerings in a clear, structured layout",
+      "Ensuring fast performance on mobile networks for on-the-go clients",
+    ],
+    sector: "Transport & Logistics",
+  },
+  {
+    title: "Ask For Transport Nairobi - Booking/Service Platform",
+    type: "Web Application",
+    description:
+      "Platform for requesting and booking transport services in Nairobi, connecting clients with available transport providers through a simple, mobile-first interface.",
+    tech: [
+      "React",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Lucide Icons",
+      "Vite",
+      "Vercel",
+    ],
+    code: "https://github.com/kayikalvin/ask-for-transport-nairobi",
+    url: "https://ask-for-transport-nairobi.vercel.app/",
+    features: [
+      "Transport request form",
+      "Service/route listings",
+      "Contact via WhatsApp or click-to-call",
+      "Mobile-first design for Nairobi's market",
+    ],
+    challenges: [
+      "Designing a low-friction request flow for quick bookings",
+      "Building for a mobile-first, data-conscious user base",
+      "Integrating simple communication channels without heavy backend dependencies",
+    ],
+    sector: "Transport",
+  },
+  {
+    title: "JBM Logistics - Corporate Website",
+    type: "Corporate Website",
+    description:
+      "Website for JBM Logistics, showcasing the company's logistics and freight services with a clean, professional interface aimed at business clients.",
+    tech: [
+      "React",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Lucide Icons",
+      "shadcn/ui",
+      "Vite",
+      "Vercel",
+    ],
+    code: "https://github.com/kayikalvin/jbm-logistics",
+    url: "https://jbm-logistics.vercel.app/",
+    features: [
+      "Service showcase for logistics operations",
+      "Company profile and value proposition",
+      "Contact/inquiry form",
+      "Responsive, business-focused UI",
+    ],
+    challenges: [
+      "Positioning the brand credibly against established logistics providers",
+      "Keeping the UI simple while covering multiple service lines",
+      "Optimising for fast load times across devices",
+    ],
+    sector: "Transport & Logistics",
+  },
+  {
+    title: "Lumen Estates - Real Estate Website",
+    type: "Corporate Website",
+    description:
+      "Website for Lumen Estates, showcasing property listings, real estate services, and client engagement options with a polished, modern design.",
+    tech: [
+      "React",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Lucide Icons",
+      "shadcn/ui",
+      "Vite",
+      "Vercel",
+    ],
+    code: "https://github.com/kayikalvin/lumen-estates",
+    url: "https://lumen-estates.vercel.app/",
+    features: [
+      "Property listing showcase",
+      "Real estate services overview",
+      "Contact/inquiry form",
+      "Polished, image-forward design",
+    ],
+    challenges: [
+      "Presenting property listings in a visually compelling way",
+      "Balancing image-heavy content with fast load times",
+      "Building trust and professionalism for a real estate audience",
+    ],
+    sector: "Real Estate",
+  },
   {
     title: "Xgene Labs - Molecular Diagnostics Website",
     type: "Corporate Website",
@@ -79,7 +254,7 @@ export const RAW_PROJECTS = [
     ],
     code: "https://github.com/kayikalvin/siprosa-foundation",
     url: "https://www.siprosa-edu.org/",
-    
+
     features: [
       "Mission & values communication",
       "Futures Green Schools model showcase",
@@ -110,7 +285,7 @@ export const RAW_PROJECTS = [
     ],
     code: "https://github.com/kayikalvin/somanasi",
     url: "https://somanasi.org/",
-   
+
     features: [
       "Course listings – digital literacy, cybersecurity, web dev, AI agent dev",
       "Business services – full‑stack apps, AI agents, chatbots",
@@ -141,7 +316,7 @@ export const RAW_PROJECTS = [
     ],
     code: "https://github.com/kayikalvin/digimagictech",
     url: "https://digimagictech.org/",
-   
+
     features: [
       "Age‑based courses (Primary – KES 15k, Secondary – KES 19.5k, Teachers – digital literacy)",
       "Expert team (professors of education, software engineering academics)",
@@ -171,7 +346,7 @@ export const RAW_PROJECTS = [
     ],
     code: "https://github.com/kayikalvin/gym",
     url: "https://gym-sable-one.vercel.app/",
-   
+
     features: [
       "Hero section with strong call‑to‑action",
       "Program highlights (training options)",
@@ -201,7 +376,7 @@ export const RAW_PROJECTS = [
     ],
     code: "https://github.com/kayikalvin/eleventh-hour",
     url: "https://the-eleventh-hour.vercel.app/",
-  
+
     features: [
       "Hero section with menu call‑to‑action",
       "Categorised menu display (coffee, tea, food) with prices",
@@ -264,7 +439,7 @@ export const RAW_PROJECTS = [
     ],
     code: "https://github.com/kayikalvin/matakiri-admin",
     url: "https://matakiri-website-revamp-admin-dashb-orpin.vercel.app/",
-    
+
     features: [
       "Authentication (JWT or session‑based)",
       "Manage projects, success stories, team members (CRUD)",
@@ -326,7 +501,7 @@ export const RAW_PROJECTS = [
     ],
     code: "https://github.com/kayikalvin/sonar-rock-vs-mine-ui",
     url: "https://sonar-rock-vs-mine-ui.vercel.app/",
-  
+
     features: [
       "Real‑time classification (Mine vs Rock)",
       "Confidence scoring (70‑100%)",
@@ -344,182 +519,7 @@ export const RAW_PROJECTS = [
     sector: "Maritime / Defence",
   },
   // DRAFT — best-guess entries based on project names/URLs only.
-// Tech stack, features, and challenges are inferred to match your existing
-// project patterns (React + Tailwind + Framer Motion + shadcn/ui + Vite + Vercel).
-// Please correct titles, descriptions, features, and challenges before using.
-
-{
-  title: "Harrington & Cole LLP - Legal Services Website",
-  type: "Corporate Website",
-  description:
-    "Professional website for Harrington & Cole LLP, a law firm offering legal services. Showcases practice areas, attorney profiles, and client consultation options with a polished, trust-focused design.",
-  tech: [
-    "React",
-    "Tailwind CSS",
-    "Framer Motion",
-    "Lucide Icons",
-    "shadcn/ui",
-    "Vite",
-    "Vercel",
-  ],
-  code: "https://github.com/kayikalvin/harrington-and-cole",
-  url: "https://harringtom-and-cole.vercel.app/",
-  features: [
-    "Practice area showcase",
-    "Attorney/team profiles",
-    "Consultation request / contact form",
-    "Trust-focused, professional UI",
-    "Fully responsive design",
-  ],
-  challenges: [
-    "Establishing credibility and authority through design for a legal audience",
-    "Presenting practice areas clearly without overwhelming visitors",
-    "Balancing formal tone with an approachable, modern interface",
-  ],
-  sector: "Legal Services",
-},
-{
-  title: "Transport & Logistics - Freight Company Website",
-  type: "Corporate Website",
-  description:
-    "Corporate website for a transport and logistics company, showcasing freight services, fleet capabilities, and shipment solutions with a modern, service-focused React interface.",
-  tech: [
-    "React",
-    "Tailwind CSS",
-    "Framer Motion",
-    "Lucide Icons",
-    "shadcn/ui",
-    "Vite",
-    "Vercel",
-  ],
-  code: "https://github.com/kayikalvin/transport-and-logistics",
-  url: "https://transport-and-logistics-liart.vercel.app/",
-  features: [
-    "Service showcase (freight, haulage, warehousing)",
-    "Fleet/capability overview",
-    "Quote request or inquiry form",
-    "Mobile-responsive, industrial-professional UI",
-  ],
-  challenges: [
-    "Communicating logistics capabilities clearly to a B2B audience",
-    "Designing a UI that conveys reliability and scale",
-    "Structuring service information for quick scanning by procurement teams",
-  ],
-  sector: "Transport & Logistics",
-},
-{
-  title: "Agape Transport & Logistics Company - Corporate Website",
-  type: "Corporate Website",
-  description:
-    "Website for Agape Transport & Logistics Company, presenting the firm's transport, freight, and logistics services with a professional, client-facing design.",
-  tech: [
-    "React",
-    "Tailwind CSS",
-    "Framer Motion",
-    "Lucide Icons",
-    "shadcn/ui",
-    "Vite",
-    "Vercel",
-  ],
-  code: "https://github.com/kayikalvin/agape-transport-logistics",
-  url: "https://agape-transport-logistics-company.vercel.app/",
-  features: [
-    "Company overview and mission",
-    "Service listings (transport, logistics, freight)",
-    "Contact/inquiry section",
-    "Responsive, professional design",
-  ],
-  challenges: [
-    "Differentiating the brand within a crowded logistics sector",
-    "Presenting service offerings in a clear, structured layout",
-    "Ensuring fast performance on mobile networks for on-the-go clients",
-  ],
-  sector: "Transport & Logistics",
-},
-{
-  title: "Ask For Transport Nairobi - Booking/Service Platform",
-  type: "Web Application",
-  description:
-    "Platform for requesting and booking transport services in Nairobi, connecting clients with available transport providers through a simple, mobile-first interface.",
-  tech: [
-    "React",
-    "Tailwind CSS",
-    "Framer Motion",
-    "Lucide Icons",
-    "Vite",
-    "Vercel",
-  ],
-  code: "https://github.com/kayikalvin/ask-for-transport-nairobi",
-  url: "https://ask-for-transport-nairobi.vercel.app/",
-  features: [
-    "Transport request form",
-    "Service/route listings",
-    "Contact via WhatsApp or click-to-call",
-    "Mobile-first design for Nairobi's market",
-  ],
-  challenges: [
-    "Designing a low-friction request flow for quick bookings",
-    "Building for a mobile-first, data-conscious user base",
-    "Integrating simple communication channels without heavy backend dependencies",
-  ],
-  sector: "Transport",
-},
-{
-  title: "JBM Logistics - Corporate Website",
-  type: "Corporate Website",
-  description:
-    "Website for JBM Logistics, showcasing the company's logistics and freight services with a clean, professional interface aimed at business clients.",
-  tech: [
-    "React",
-    "Tailwind CSS",
-    "Framer Motion",
-    "Lucide Icons",
-    "shadcn/ui",
-    "Vite",
-    "Vercel",
-  ],
-  code: "https://github.com/kayikalvin/jbm-logistics",
-  url: "https://jbm-logistics.vercel.app/",
-  features: [
-    "Service showcase for logistics operations",
-    "Company profile and value proposition",
-    "Contact/inquiry form",
-    "Responsive, business-focused UI",
-  ],
-  challenges: [
-    "Positioning the brand credibly against established logistics providers",
-    "Keeping the UI simple while covering multiple service lines",
-    "Optimising for fast load times across devices",
-  ],
-  sector: "Transport & Logistics",
-},
-{
-  title: "Lumen Estates - Real Estate Website",
-  type: "Corporate Website",
-  description:
-    "Website for Lumen Estates, showcasing property listings, real estate services, and client engagement options with a polished, modern design.",
-  tech: [
-    "React",
-    "Tailwind CSS",
-    "Framer Motion",
-    "Lucide Icons",
-    "shadcn/ui",
-    "Vite",
-    "Vercel",
-  ],
-  code: "https://github.com/kayikalvin/lumen-estates",
-  url: "https://lumen-estates.vercel.app/",
-  features: [
-    "Property listing showcase",
-    "Real estate services overview",
-    "Contact/inquiry form",
-    "Polished, image-forward design",
-  ],
-  challenges: [
-    "Presenting property listings in a visually compelling way",
-    "Balancing image-heavy content with fast load times",
-    "Building trust and professionalism for a real estate audience",
-  ],
-  sector: "Real Estate",
-},
+  // Tech stack, features, and challenges are inferred to match your existing
+  // project patterns (React + Tailwind + Framer Motion + shadcn/ui + Vite + Vercel).
+  // Please correct titles, descriptions, features, and challenges before using.
 ];

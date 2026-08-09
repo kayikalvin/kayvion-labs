@@ -33,6 +33,7 @@ import askFortransportImg from '../assets/askfortransportnairobi.png';
 import jbmImg from '../assets/jbm logistics.png';
 import transportImg from '../assets/transportandlogistics.png';
 import harringtonImg from '../assets/harrington.png';
+import lumenImg from '../assets/lumen.png';
 
 
 
@@ -151,6 +152,7 @@ const PROJECT_IMAGES = {
   "ask-for-transport-nairobi-booking-service-platform": askFortransportImg,
   "jbm-logistics-corporate-website": jbmImg,
   "harrington-cole-llp-legal-services-website": harringtonImg,
+  "lumen-estates-real-estate-website": lumenImg,
 };
 
 export const PROJECTS = RAW_PROJECTS.map((p, i) => {
@@ -1017,6 +1019,10 @@ function ProjectCard({ project, index, onClick }) {
             color: hovered ? "rgba(255,255,255,0.55)" : T.muted,
             flex: 1,
             transition: "color 0.4s",
+            display: "-webkit-box",
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
           }}
         >
           {project.summary}
@@ -1198,8 +1204,15 @@ function ProjectRow({ project, index, onClick }) {
 }
 
 /* ─── PROJECTS GRID ───────────────────────────────────────────────────────── */
+const INITIAL_VISIBLE = 6;
+
 function ProjectsGrid({ filter, onSelect }) {
   const { isTablet, isMobile } = useBreakpoint();
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
+
+  useEffect(() => {
+    setVisibleCount(INITIAL_VISIBLE);
+  }, [filter]);
 
   const filtered =
     filter === "All"
@@ -1207,6 +1220,8 @@ function ProjectsGrid({ filter, onSelect }) {
       : PROJECTS.filter((p) => p.tags.includes(filter));
 
   const gridCols = isMobile ? "1fr" : isTablet ? "1fr 1fr" : "repeat(3, 1fr)";
+  const visible = filtered.slice(0, visibleCount);
+  const hasMore = filtered.length > visibleCount;
 
   return (
     <div
@@ -1225,7 +1240,7 @@ function ProjectsGrid({ filter, onSelect }) {
           transition={{ duration: 0.3 }}
           style={{ display: "grid", gridTemplateColumns: gridCols, gap: 20 }}
         >
-          {filtered.map((project, i) => (
+          {visible.map((project, i) => (
             <ProjectCard
               key={project.id}
               project={project}
@@ -1235,6 +1250,43 @@ function ProjectsGrid({ filter, onSelect }) {
           ))}
         </motion.div>
       </AnimatePresence>
+
+      {hasMore && (
+        <div style={{ display: "flex", justifyContent: "center", marginTop: 56 }}>
+          <motion.button
+            data-hover
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            onClick={() => setVisibleCount((c) => c + INITIAL_VISIBLE)}
+            style={{
+              fontFamily: "'Cabinet Grotesk', sans-serif",
+              fontSize: 13,
+              fontWeight: 700,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: T.ink,
+              background: "transparent",
+              border: `1px solid ${T.border}`,
+              borderRadius: 100,
+              padding: "14px 32px",
+              cursor: "pointer",
+              transition: "background 0.3s ease, color 0.3s ease, border-color 0.3s ease",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = T.accent;
+              e.currentTarget.style.borderColor = T.accent;
+              e.currentTarget.style.color = T.white;
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = "transparent";
+              e.currentTarget.style.borderColor = T.border;
+              e.currentTarget.style.color = T.ink;
+            }}
+          >
+            Show more projects
+          </motion.button>
+        </div>
+      )}
 
       {filtered.length === 0 && (
         <div style={{ textAlign: "center", padding: "80px 0" }}>

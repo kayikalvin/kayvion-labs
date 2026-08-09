@@ -355,6 +355,7 @@ function Navbar() {
   const location = useLocation();
   const isHome = location.pathname === "/";
   const [open, setOpen] = useState(false);
+  const [instantClose, setInstantClose] = useState(false);
   const [solid, setSolid] = useState(false);
   const [hoveredLink, setHoveredLink] = useState(null);
   const { isDesktop } = useBreakpoint();
@@ -377,6 +378,9 @@ function Navbar() {
   }, [open]);
 
   const go = (id) => {
+    // Menu navigation: drop the overlay instantly so it never covers the
+    // destination page while its exit animation plays.
+    setInstantClose(true);
     setOpen(false);
     // If it's the projects link, navigate to the projects route
     if (id === "projects") {
@@ -524,7 +528,10 @@ function Navbar() {
           {/* Hamburger — mobile/tablet */}
           {!isDesktop && (
             <button
-              onClick={() => setOpen(!open)}
+              onClick={() => {
+                setInstantClose(false);
+                setOpen(!open);
+              }}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               style={{
@@ -589,7 +596,10 @@ function Navbar() {
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
+            transition={{
+              duration: instantClose ? 0 : 0.55,
+              ease: [0.76, 0, 0.24, 1],
+            }}
             style={{
               position: "fixed",
               inset: 0,
