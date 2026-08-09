@@ -1375,7 +1375,7 @@ export default function ProjectsIndex() {
     <div style={{ background: T.bg, color: T.ink, overflowX: "hidden" }}>
       <SEO
         title="Our Projects — Software Engineering & AI Case Studies"
-        description="Explore 11+ real projects across healthcare, real estate, edtech, and more."
+        description="Explore 16 real projects across healthcare, real estate, edtech, and more."
         path="/projects"
         jsonLd={[
           organizationSchema(),

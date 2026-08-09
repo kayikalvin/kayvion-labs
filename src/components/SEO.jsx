@@ -15,13 +15,11 @@ import { Helmet } from "react-helmet-async";
 const SITE_NAME = "Kayvion Labs";
 const SITE_URL = "https://www.kayvionlabs.com";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
-const DEFAULT_DESCRIPTION =
-  "Kayvion Labs is a Nairobi-based ICT services company delivering software engineering, AI & machine learning, cloud architecture, and data analytics for organisations across the country.";
 const TWITTER_HANDLE = "@kayvionlabs"; // ⬅ update if you have a real handle
 
 export default function SEO({
   title,
-  description = DEFAULT_DESCRIPTION,
+  description,
   path = "/",
   image = DEFAULT_OG_IMAGE,
   type = "website",
@@ -65,4 +63,4 @@ export default function SEO({
   );
 }
 
-export { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE, DEFAULT_DESCRIPTION };
+export { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE };

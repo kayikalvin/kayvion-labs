@@ -18,6 +18,7 @@ const projectSlugs = RAW_PROJECTS.map(p => slugify(p.title));
 const urls = [
   { loc: '/', changefreq: 'weekly', priority: '1.0' },
   { loc: '/projects', changefreq: 'weekly', priority: '0.9' },
+  { loc: '/get-a-quote', changefreq: 'monthly', priority: '0.6' },
   ...projectSlugs.map(slug => ({
     loc: `/projects/${slug}`,
     changefreq: 'monthly',

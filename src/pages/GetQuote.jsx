@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useBreakpoint } from "../components/useBreakpoint";
+import SEO from "../components/SEO";
 
 /**
  * GetQuote — self-serve quote page for kayvionlabs.com
@@ -144,6 +145,11 @@ export default function GetQuote() {
 
   return (
     <div style={{ background: T.bg }}>
+      <SEO
+        title="Get a Quote — Software Development Pricing"
+        description="Get a custom quote for a website, web app, e-commerce store, or custom system in Kenya. Transparent pricing and a detailed plan before you commit."
+        path="/get-a-quote"
+      />
       <style>{`
         @import url('https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=cabinet-grotesk@400,500,600,700,800&display=swap');
         input, textarea, select { font-family: inherit; -webkit-appearance: none; }

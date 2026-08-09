@@ -13,7 +13,7 @@ const DIST = join(__dirname, '../dist');
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const staticRoutes = ['/', '/projects'];
+const staticRoutes = ['/', '/projects', '/get-a-quote'];
 const dynamicRoutes = RAW_PROJECTS.map(
   (p) => `/projects/${slugify(p.title)}`
 );
@@ -21,6 +21,10 @@ const allRoutes = [...staticRoutes, ...dynamicRoutes];
 
 // Map route → expected title
 const expectedTitle = new Map();
+expectedTitle.set(
+  '/get-a-quote',
+  'Get a Quote — Software Development Pricing | Kayvion Labs'
+);
 RAW_PROJECTS.forEach((p) => {
   const slug = slugify(p.title);
   expectedTitle.set(
