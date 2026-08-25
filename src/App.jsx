@@ -3,6 +3,7 @@ import { lazy, Suspense } from "react";
 
 import Layout from "./components/Layout";
 import GetQuote from "./pages/GetQuote";
+import MetaPixel from "./components/MetaPixel";
 
 const Home = lazy(() => import("./pages/Home"));
 const ProjectsIndex = lazy(() => import("./components/Projectsindex"));
@@ -26,6 +27,7 @@ function Loading() {
 export default function App() {
   return (
     <BrowserRouter>
+      <MetaPixel />
       <Suspense fallback={<Loading />}>
         <Routes>
           <Route element={<Layout />}>

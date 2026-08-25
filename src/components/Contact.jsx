@@ -1,6 +1,7 @@
 import { useInView, motion } from "framer-motion";
 import { useRef, useState } from "react";
 import { useBreakpoint } from "./useBreakpoint";
+import { trackEvent } from "../utils/metaPixel";
 
 /* ─── DATA ────────────────────────────────────────────────────────────────── */
 const SERVICES = [
@@ -127,6 +128,11 @@ export default function Contact() {
       if (!res.ok) throw new Error(data?.error || "Failed to send");
 
       setSent(true);
+      // Meta Pixel — contact form converted to Lead
+      trackEvent("Lead", {
+        content_name: "Contact form",
+        content_category: form.service || "general",
+      });
     } catch (err) {
       setError(
         "Something went wrong sending your message. Please email us directly at info@kayvionlabs.com."
@@ -321,6 +327,10 @@ export default function Contact() {
                   {item.href ? (
                     <a
                       href={item.href}
+                      onClick={() => {
+                        if (item.href.includes("wa.me"))
+                          trackEvent("Contact", { content_name: "WhatsApp contact section" });
+                      }}
                       target={item.href.startsWith("http") ? "_blank" : undefined}
                       rel={
                         item.href.startsWith("http")

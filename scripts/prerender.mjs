@@ -22,6 +22,14 @@ const allRoutes = [...staticRoutes, ...dynamicRoutes];
 // Map route → expected title
 const expectedTitle = new Map();
 expectedTitle.set(
+  '/',
+  'Software Engineering, AI & Cloud Solutions | Kayvion Labs'
+);
+expectedTitle.set(
+  '/projects',
+  'Our Projects — Software Engineering & AI Case Studies | Kayvion Labs'
+);
+expectedTitle.set(
   '/get-a-quote',
   'Get a Quote — Software Development Pricing | Kayvion Labs'
 );
@@ -120,6 +128,17 @@ async function prerender() {
   const page = await browser.newPage();
   page.setDefaultNavigationTimeout(60000);
 
+  // Block third-party trackers during prerender: keeps them out of the saved
+  // HTML (smaller files, no localhost-pixel junk) and avoids fake analytics hits.
+  await page.setRequestInterception(true);
+  page.on('request', (req) => {
+    if (/connect\.facebook\.net|www\.facebook\.com\/tr|google-analytics\.com|googletagmanager\.com/.test(req.url())) {
+      req.abort();
+    } else {
+      req.continue();
+    }
+  });
+
   for (const route of allRoutes) {
     console.log(`\nPrerendering: ${route}`);
 
@@ -153,13 +172,57 @@ async function prerender() {
       }
 
       const html = await page.content();
+
+      // Dedupe SEO tags. react-helmet-async prepends <title> but APPENDS <meta>
+      // tags to the end of <head>, so per-page Helmet tags lose position to the
+      // static fallbacks in index.html. Rule: keep FIRST <title> (Helmet's
+      // per-page one), keep LAST meta (description / og:* / twitter:*),
+      // relocated right after <head>.
+      const titleRe = /<title\b[\s\S]*?<\/title>/gi;
+      let titleIndex = 0;
+      let cleanHtml = html
+        .replace(/<script\b[^>]*src=["'][^"']*(?:facebook\.net|facebook\.com)[^"']*["'][^>]*>\s*<\/script>/gi, '')
+        .replace(titleRe, (m) => (titleIndex++ === 0 ? m : ''));
+
+      const keepLastMeta = (src, attrPattern) => {
+        const pattern = new RegExp(`<meta\\s+[^>]*${attrPattern}[^>]*>`, 'gi');
+        const matches = [...src.matchAll(pattern)];
+        if (matches.length <= 1) return src;
+        const keep = matches[matches.length - 1][0];
+        let out = src.replace(pattern, '');
+        const headOpen = out.indexOf('<head');
+        const insertAt = out.indexOf('>', headOpen) + 1;
+        return out.slice(0, insertAt) + keep + out.slice(insertAt);
+      };
+
+      cleanHtml = keepLastMeta(cleanHtml, 'name=["\']description["\']');
+      cleanHtml = keepLastMeta(cleanHtml, 'property=["\']og:title["\']');
+      cleanHtml = keepLastMeta(cleanHtml, 'property=["\']og:description["\']');
+      cleanHtml = keepLastMeta(cleanHtml, 'property=["\']og:url["\']');
+      cleanHtml = keepLastMeta(cleanHtml, 'name=["\']twitter:title["\']');
+      cleanHtml = keepLastMeta(cleanHtml, 'name=["\']twitter:description["\']');
+
+      // Same "last wins" rule for <link rel="canonical">: Helmet appends the
+      // per-route canonical after the static default, so keep only that one.
+      const keepLastLink = (src) => {
+        const pattern = /<link\s+[^>]*rel=["\']canonical["\'][^>]*>/gi;
+        const matches = [...src.matchAll(pattern)];
+        if (matches.length <= 1) return src;
+        const keep = matches[matches.length - 1][0];
+        let out = src.replace(pattern, '');
+        const headOpen = out.indexOf('<head');
+        const insertAt = out.indexOf('>', headOpen) + 1;
+        return out.slice(0, insertAt) + keep + out.slice(insertAt);
+      };
+      cleanHtml = keepLastLink(cleanHtml);
+
       const outPath =
         route === '/'
           ? join(DIST, 'index.html')
           : join(DIST, route, 'index.html');
 
       await mkdir(dirname(outPath), { recursive: true });
-      await writeFile(outPath, html);
+      await writeFile(outPath, cleanHtml);
       console.log(`Saved: ${outPath}`);
     } catch (err) {
       console.error(`Failed to prerender ${route}:`, err.message);

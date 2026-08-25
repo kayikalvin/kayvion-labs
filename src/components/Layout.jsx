@@ -7,6 +7,7 @@ import {
   useSpring,
   useMotionValue,
 } from "framer-motion";
+import { trackEvent } from "../utils/metaPixel";
 
 /* ─── TOKENS ──────────────────────────────────────────────────────────────── */
 const T = {
@@ -194,6 +195,7 @@ function FloatingWhatsAppButton() {
         rel="noopener noreferrer"
         data-hover
         aria-label="Contact us on WhatsApp"
+        onClick={() => trackEvent("Contact", { content_name: "WhatsApp FAB" })}
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.94 }}
         style={{
@@ -242,7 +244,7 @@ function LogoDark({ height = 68, maxWidth = 320 }) {
   return (
     <img
       src={logoDark}
-      alt="Kayvion Labs Logo"
+      alt="Kayvion Labs"
       loading="lazy"
       decoding="async"
       style={{ height, width: "auto", maxWidth, objectFit: "contain" }}
@@ -254,7 +256,7 @@ function LogoLight({ height = 68, maxWidth = 320 }) {
   return (
     <img
       src={logoLight}
-      alt="Kayvion Labs Logo"
+      alt="Kayvion Labs"
       loading="lazy"
       decoding="async"
       style={{ height, width: "auto", maxWidth, objectFit: "contain" }}
@@ -921,6 +923,7 @@ function Footer() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent("Contact", { content_name: "WhatsApp footer" })}
             style={{
               display: "inline-flex",
               alignItems: "center",

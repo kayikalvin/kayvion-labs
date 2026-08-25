@@ -11,9 +11,28 @@
 
   <!-- Google Search Console verification -->
   <meta name="google-site-verification" content="k_jY4H45rX5k2f7Dunm9JjJ77dnjUzeT2oCTj7-NWn8" />
-</head> 
+
+  <!-- Default SEO — crawlers see this even before JS runs; per-route values
+       override it via prerendered HTML / react-helmet-async -->
+  <title>Kayvion Labs — Software Engineering, AI & Cloud Solutions</title>
+  <meta name="description" content="Kayvion Labs designs and builds enterprise software, AI systems, cloud infrastructure, APIs, and data platforms for organisations across Africa and worldwide." />
+  <link rel="canonical" href="https://www.kayvionlabs.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kayvion Labs" />
+  <meta property="og:title" content="Kayvion Labs — Software Engineering, AI & Cloud Solutions" />
+  <meta property="og:description" content="Kayvion Labs designs and builds enterprise software, AI systems, cloud infrastructure, APIs, and data platforms for organisations across Africa and worldwide." />
+  <meta property="og:url" content="https://www.kayvionlabs.com/" />
+  <meta property="og:image" content="https://www.kayvionlabs.com/og-image.png" />
+  <meta property="og:locale" content="en_KE" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kayvion Labs — Software Engineering, AI & Cloud Solutions" />
+  <meta name="twitter:description" content="Kayvion Labs designs and builds enterprise software, AI systems, cloud infrastructure, APIs, and data platforms for organisations across Africa and worldwide." />
+  <meta name="twitter:image" content="https://www.kayvionlabs.com/og-image.png" />
+</head>
 
   <body>
+    <!-- Meta Pixel noscript fallback (for browsers with JS disabled) -->
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1806066283719414&ev=PageView&noscript=1" /></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

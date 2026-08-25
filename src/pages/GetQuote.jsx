@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useBreakpoint } from "../components/useBreakpoint";
 import SEO from "../components/SEO";
+import { trackEvent } from "../utils/metaPixel";
 
 /**
  * GetQuote — self-serve quote page for kayvionlabs.com
@@ -134,6 +135,13 @@ export default function GetQuote() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Request failed");
       setStatus("sent");
+      // Meta Pixel — quote request is a high-intent Lead
+      trackEvent("Lead", {
+        content_name: "Get a Quote",
+        content_category: form.siteType || "quote",
+        value: 1,
+        currency: "KES",
+      });
     } catch (err) {
       setStatus("error");
       setErrorMsg(

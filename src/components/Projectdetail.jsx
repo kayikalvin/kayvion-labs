@@ -257,7 +257,7 @@ function LogoLight({ height = 68, maxWidth = 320 }) {
   return (
     <img
       src={logoLight}
-      alt="Kayvion Labs Logo"
+      alt="Kayvion Labs"
       style={{ height, width: "auto", maxWidth, objectFit: "contain" }}
     />
   );
