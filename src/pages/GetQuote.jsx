@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useBreakpoint } from "../components/useBreakpoint";
 import SEO from "../components/SEO";
+import { webDevelopmentServiceSchema } from "../components/schema";
 import { trackEvent } from "../utils/metaPixel";
 
 /**
@@ -157,6 +158,7 @@ export default function GetQuote() {
         title="Get a Quote — Software Development Pricing"
         description="Get a custom quote for a website, web app, e-commerce store, or custom system in Kenya. Transparent pricing and a detailed plan before you commit."
         path="/get-a-quote"
+        jsonLd={[webDevelopmentServiceSchema(SITE_TYPES)]}
       />
       <style>{`
         @import url('https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=cabinet-grotesk@400,500,600,700,800&display=swap');
