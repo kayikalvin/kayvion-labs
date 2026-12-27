@@ -1,8 +1,15 @@
-import { useInView, motion, AnimatePresence } from "framer-motion";
+import { useInView, motion } from "framer-motion";
 import { useRef, useState } from "react";
 import { useBreakpoint } from "./useBreakpoint";
 import { MagneticBtn } from "./MagneticBtn";
+import { Link } from "react-router-dom";
 import { SERVICES } from "../utils/servicesdata";
+import { RAW_PROJECTS } from "../utils/projectdata";
+import { slugify } from "../utils/slugify";
+
+const PROJECT_NAMES = Object.fromEntries(
+  RAW_PROJECTS.map((p) => [slugify(p.title), p.title.split(" - ")[0]])
+);
 
 
 /* ─── TOKENS ──────────────────────────────────────────────────────────────── */
@@ -126,6 +133,79 @@ function Ticker() {
 
 
 
+/* ─── EXPANDED DESCRIPTION (details, who it's for, example work) ─────────── */
+function ServiceExtra({ service, compact = false }) {
+  const label = {
+    fontFamily: "'Cabinet Grotesk', sans-serif",
+    fontSize: 11,
+    fontWeight: 700,
+    letterSpacing: "0.12em",
+    textTransform: "uppercase",
+    color: T.ink,
+    marginBottom: 6,
+  };
+  const text = {
+    fontFamily: "'Cabinet Grotesk', sans-serif",
+    fontSize: compact ? 15 : 16,
+    color: T.muted,
+    lineHeight: 1.7,
+    maxWidth: 560,
+  };
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: compact ? 16 : 20,
+        marginTop: compact ? 0 : 24,
+        marginBottom: compact ? 22 : 0,
+      }}
+    >
+      <p style={{ ...text, margin: 0 }}>{service.details}</p>
+      <div>
+        <p style={{ ...label, margin: "0 0 6px" }}>Good fit for</p>
+        <p style={{ ...text, margin: 0 }}>{service.forWho}</p>
+      </div>
+      {service.examples.length > 0 && (
+        <div>
+          <p style={{ ...label, margin: "0 0 8px" }}>Example work</p>
+          <ul
+            style={{
+              listStyle: "none",
+              margin: 0,
+              padding: 0,
+              display: "flex",
+              flexWrap: "wrap",
+              gap: 8,
+            }}
+          >
+            {service.examples.map((slug) => (
+              <li key={slug}>
+                <Link
+                  to={`/projects/${slug}`}
+                  style={{
+                    display: "inline-block",
+                    fontFamily: "'Cabinet Grotesk', sans-serif",
+                    fontSize: 13,
+                    fontWeight: 600,
+                    color: T.accent,
+                    textDecoration: "none",
+                    border: `1px solid ${T.border}`,
+                    borderRadius: 100,
+                    padding: "6px 14px",
+                  }}
+                >
+                  {PROJECT_NAMES[slug] || slug} →
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function Services() {
   const [active, setActive] = useState(0);
   const [openIdx, setOpenIdx] = useState(null); // accordion for mobile
@@ -188,6 +268,8 @@ export default function Services() {
               <div key={i} style={{ borderBottom: `1px solid ${T.border}` }}>
                 <button
                   onClick={() => toggleAccordion(i)}
+                  aria-expanded={openIdx === i}
+                  aria-controls={`service-panel-${s.id}`}
                   style={{
                     width: "100%",
                     textAlign: "left",
@@ -240,14 +322,18 @@ export default function Services() {
                     +
                   </motion.span>
                 </button>
-                <AnimatePresence>
-                  {openIdx === i && (
+                {/* Always rendered (just collapsed) so every service's text is in the HTML */}
                     <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
+                      id={`service-panel-${s.id}`}
+                      initial={false}
+                      animate={
+                        openIdx === i
+                          ? { height: "auto", opacity: 1 }
+                          : { height: 0, opacity: 0 }
+                      }
                       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                       style={{ overflow: "hidden" }}
+                      aria-hidden={openIdx !== i}
                     >
                       <div style={{ padding: "0 4px 24px" }}>
                         <p
@@ -261,6 +347,7 @@ export default function Services() {
                         >
                           {s.body}
                         </p>
+                        <ServiceExtra service={s} compact />
                         <button
                           onClick={() =>
                             document
@@ -283,8 +370,6 @@ export default function Services() {
                         </button>
                       </div>
                     </motion.div>
-                  )}
-                </AnimatePresence>
               </div>
             ))}
           </div>
@@ -378,12 +463,14 @@ export default function Services() {
                 justifyContent: "center",
               }}
             >
-              <AnimatePresence mode="wait">
+              {/* All panels are rendered (inactive ones hidden) so every
+                  service's text is in the HTML for search engines and AI. */}
+              {SERVICES.map((svc, i) => (
                 <motion.div
-                  key={active}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
+                  key={svc.id}
+                  hidden={active !== i}
+                  initial={false}
+                  animate={active === i ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <div
@@ -397,7 +484,7 @@ export default function Services() {
                       marginBottom: 20,
                     }}
                   >
-                    {SERVICES[active].id} /{" "}
+                    {svc.id} /{" "}
                     {SERVICES.length.toString().padStart(2, "0")}
                   </div>
                   <h3
@@ -411,7 +498,7 @@ export default function Services() {
                       lineHeight: 1.08,
                     }}
                   >
-                    {SERVICES[active].title}
+                    {svc.title}
                   </h3>
                   <p
                     style={{
@@ -422,9 +509,10 @@ export default function Services() {
                       maxWidth: 480,
                     }}
                   >
-                    {SERVICES[active].body}
+                    {svc.body}
                   </p>
-                  <div style={{ marginTop: 40 }}>
+                  <ServiceExtra service={svc} />
+                  <div style={{ marginTop: 36 }}>
                     <MagneticBtn
                       onClick={() =>
                         document
@@ -436,7 +524,7 @@ export default function Services() {
                     </MagneticBtn>
                   </div>
                 </motion.div>
-              </AnimatePresence>
+              ))}
             </div>
           </div>
         )}
