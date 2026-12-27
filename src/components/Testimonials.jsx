@@ -25,14 +25,6 @@ const TESTIMONIALS_DATA = [
     statLabel: "public site + admin CMS, one engagement",
   },
   {
-    q: "Distribution is a relationship business, so the WhatsApp integration for partnership inquiries mattered more to us than any contact form ever could. It fits how our partners actually reach out.",
-    name: "Otieno Mbugua",
-    role: "Managing Director, Dantra Limited",
-    init: "OM",
-    stat: "WhatsApp",
-    statLabel: "native partner inquiry channel",
-  },
-  {
     q: "Our learners range from total beginners to people already working in IT. Kayvion structured the course pathways so each audience finds its own track immediately, instead of one generic curriculum page.",
     name: "Amani Kiprotich",
     role: "Co-Founder, Somanasi",

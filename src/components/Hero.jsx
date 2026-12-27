@@ -214,9 +214,11 @@ export default function Hero() {
           )}
         </AnimatePresence>
 
+        {/* Display headline: "Intelligent Systems." (decorative; the page H1 sits below it) */}
+        <div>
         {/* Character-stagger headline */}
-        <div style={{ overflow: "hidden" }}>
-          <motion.div
+        <span style={{ display: "block", overflow: "hidden" }}>
+          <motion.span
             style={{ display: "flex", flexWrap: "wrap", lineHeight: 0.95 }}
           >
             {ready &&
@@ -243,13 +245,12 @@ export default function Hero() {
                   {ch === " " ? "\u00A0" : ch}
                 </motion.span>
               ))}
-          </motion.div>
-        </div>
-
+          </motion.span>
+        </span>
         {/* "Systems." */}
-        <div style={{ overflow: "hidden" }}>
+        <span style={{ display: "block", overflow: "hidden" }}>
           {ready && (
-            <motion.div
+            <motion.span
               initial={{ y: "100%" }}
               animate={{ y: "0%" }}
               transition={{
@@ -277,9 +278,32 @@ export default function Hero() {
               >
                 Systems.
               </span>
-            </motion.div>
+            </motion.span>
           )}
+        </span>
         </div>
+
+        {/* Page H1: says plainly what Kayvion Labs does */}
+        {ready && (
+          <motion.h1
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.95 }}
+            style={{
+              margin: 0,
+              marginTop: isMobile ? 24 : 36,
+              fontFamily: "'Clash Display', sans-serif",
+              fontSize: "clamp(20px, 2.6vw, 34px)",
+              fontWeight: 600,
+              letterSpacing: isMobile ? "-0.3px" : "-0.6px",
+              lineHeight: 1.2,
+              color: T.ink,
+              maxWidth: 820,
+            }}
+          >
+            Software engineering, AI and web development from Nairobi, Kenya.
+          </motion.h1>
+        )}
 
         {/* Sub + CTA */}
         {ready && (
@@ -288,7 +312,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 1.1 }}
             style={{
-              marginTop: isMobile ? 36 : 52,
+              marginTop: isMobile ? 24 : 32,
               display: "flex",
               justifyContent: "space-between",
               alignItems: isMobile ? "flex-start" : "flex-end",

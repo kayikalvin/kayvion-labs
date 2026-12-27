@@ -468,9 +468,12 @@ function Hero() {
           </motion.div>
         )}
 
-        {/* Big title */}
-        <div style={{ overflow: "hidden" }}>
-          <div style={{ display: "flex", lineHeight: 0.92 }}>
+        {/* Big title (page H1) */}
+        <h1
+          aria-label="Projects."
+          style={{ overflow: "hidden", margin: 0, fontSize: "inherit", fontWeight: "inherit" }}
+        >
+          <span style={{ display: "flex", lineHeight: 0.92 }}>
             {ready &&
               TITLE_CHARS.map((ch, i) => (
                 <motion.span
@@ -495,8 +498,8 @@ function Hero() {
                   {ch}
                 </motion.span>
               ))}
-          </div>
-        </div>
+          </span>
+        </h1>
 
         {/* Sub-row */}
         {ready && (

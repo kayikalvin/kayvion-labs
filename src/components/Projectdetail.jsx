@@ -7,6 +7,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import NotFound from "../pages/NotFound";
 import {
   motion,
   AnimatePresence,
@@ -1566,6 +1567,9 @@ export default function ProjectDetail() {
 
    const project = ALL_PROJECTS.find((p) => p.id === slug);
   const detail = project ? PROJECT_DETAILS[project.id] : null;
+
+  // Unknown slug: show the 404 page instead of crashing on project.name.
+  if (!project) return <NotFound />;
 
   return (
     <div style={{ background: T.bg, color: T.ink, overflowX: "hidden" }}>
