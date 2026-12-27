@@ -88,15 +88,71 @@ export function serviceListSchema(services) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
+    "@id": `${SITE_URL}/#services`,
+    name: `${SITE_NAME} services`,
     itemListElement: services.map((s, i) => ({
       "@type": "ListItem",
       position: i + 1,
       item: {
         "@type": "Service",
         name: s.title,
+        serviceType: s.title,
         description: s.body,
+        url: `${SITE_URL}/#services`,
         provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: [
+          { "@type": "Country", name: "Kenya" },
+          { "@type": "Place", name: "Worldwide" },
+        ],
       },
+    })),
+  };
+}
+
+/* ─── WEB DEVELOPMENT SERVICE WITH STARTING PRICES (use on /get-a-quote) ──── */
+// siteTypes: [{ label, from }] — the same list the quote form shows.
+export function webDevelopmentServiceSchema(siteTypes) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${SITE_URL}/get-a-quote#service`,
+    name: "Website and web app development",
+    serviceType: "Web development",
+    description:
+      "Custom websites, online stores and web apps for businesses and organisations in Kenya and worldwide, with a detailed quote before you commit.",
+    url: `${SITE_URL}/get-a-quote`,
+    provider: { "@id": `${SITE_URL}/#organization` },
+    areaServed: [
+      { "@type": "Country", name: "Kenya" },
+      { "@type": "Place", name: "Worldwide" },
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Website and web app packages",
+      itemListElement: siteTypes.map((t) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: t.label.trim() },
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          minPrice: t.from,
+          priceCurrency: "KES",
+        },
+        url: `${SITE_URL}/get-a-quote`,
+      })),
+    },
+  };
+}
+
+/* ─── FAQ PAGE (questions must also be visible on the page) ──────────────── */
+export function faqSchema(faqs) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${SITE_URL}/#faq`,
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
     })),
   };
 }
