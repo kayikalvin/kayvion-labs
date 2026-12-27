@@ -214,9 +214,14 @@ export default function Hero() {
           )}
         </AnimatePresence>
 
+        {/* Page H1: "Intelligent Systems." (spans, since <h1> only allows inline content) */}
+        <h1
+          aria-label="Intelligent Systems."
+          style={{ margin: 0, fontSize: "inherit", fontWeight: "inherit" }}
+        >
         {/* Character-stagger headline */}
-        <div style={{ overflow: "hidden" }}>
-          <motion.div
+        <span style={{ display: "block", overflow: "hidden" }}>
+          <motion.span
             style={{ display: "flex", flexWrap: "wrap", lineHeight: 0.95 }}
           >
             {ready &&
@@ -243,13 +248,14 @@ export default function Hero() {
                   {ch === " " ? "\u00A0" : ch}
                 </motion.span>
               ))}
-          </motion.div>
-        </div>
-
+          </motion.span>
+        </span>
+        {/* keeps the words apart in the page text ("Intelligent Systems.") */}
+        {" "}
         {/* "Systems." */}
-        <div style={{ overflow: "hidden" }}>
+        <span style={{ display: "block", overflow: "hidden" }}>
           {ready && (
-            <motion.div
+            <motion.span
               initial={{ y: "100%" }}
               animate={{ y: "0%" }}
               transition={{
@@ -277,9 +283,10 @@ export default function Hero() {
               >
                 Systems.
               </span>
-            </motion.div>
+            </motion.span>
           )}
-        </div>
+        </span>
+        </h1>
 
         {/* Sub + CTA */}
         {ready && (

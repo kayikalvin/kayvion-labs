@@ -8,6 +8,7 @@ import MetaPixel from "./components/MetaPixel";
 const Home = lazy(() => import("./pages/Home"));
 const ProjectsIndex = lazy(() => import("./components/Projectsindex"));
 const ProjectDetail = lazy(() => import("./components/Projectdetail"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 function Loading() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
             <Route path="projects" element={<ProjectsIndex />} />
             <Route path="projects/:slug" element={<ProjectDetail />} />
             <Route path="/get-a-quote" element={<GetQuote />} />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </Suspense>

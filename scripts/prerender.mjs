@@ -17,7 +17,17 @@ const staticRoutes = ['/', '/projects', '/get-a-quote'];
 const dynamicRoutes = RAW_PROJECTS.map(
   (p) => `/projects/${slugify(p.title)}`
 );
-const allRoutes = [...staticRoutes, ...dynamicRoutes];
+// Any path no route matches renders the NotFound page. It's saved as
+// dist/404.html, which Vercel serves (with a real 404 status) for unknown URLs.
+const NOT_FOUND_ROUTE = '/404';
+const allRoutes = [...staticRoutes, ...dynamicRoutes, NOT_FOUND_ROUTE];
+
+const outPathFor = (route) =>
+  route === '/'
+    ? join(DIST, 'index.html')
+    : route === NOT_FOUND_ROUTE
+      ? join(DIST, '404.html')
+      : join(DIST, route, 'index.html');
 
 // Map route → expected title
 const expectedTitle = new Map();
@@ -33,6 +43,7 @@ expectedTitle.set(
   '/get-a-quote',
   'Get a Quote — Software Development Pricing | Kayvion Labs'
 );
+expectedTitle.set(NOT_FOUND_ROUTE, 'Page not found | Kayvion Labs');
 RAW_PROJECTS.forEach((p) => {
   const slug = slugify(p.title);
   expectedTitle.set(
@@ -216,10 +227,7 @@ async function prerender() {
       };
       cleanHtml = keepLastLink(cleanHtml);
 
-      const outPath =
-        route === '/'
-          ? join(DIST, 'index.html')
-          : join(DIST, route, 'index.html');
+      const outPath = outPathFor(route);
 
       await mkdir(dirname(outPath), { recursive: true });
       await writeFile(outPath, cleanHtml);
@@ -227,10 +235,7 @@ async function prerender() {
     } catch (err) {
       console.error(`Failed to prerender ${route}:`, err.message);
       const fallbackHtml = cleanIndex;
-      const outPath =
-        route === '/'
-          ? join(DIST, 'index.html')
-          : join(DIST, route, 'index.html');
+      const outPath = outPathFor(route);
       await mkdir(dirname(outPath), { recursive: true });
       await writeFile(outPath, fallbackHtml);
       console.log(`Saved fallback for: ${route}`);
