@@ -10,12 +10,34 @@
 
 ## Services
 
-- **Software engineering:** enterprise systems, SaaS platforms and full-stack applications built to production standards.
-- **AI and machine learning:** predictive models, NLP pipelines, computer vision and ML inference systems deployed in real products.
-- **Websites and web apps:** high-performance websites, web applications and mobile experiences, built to scale.
-- **Data and analytics:** data pipelines, warehouses, dashboards and forecasting models.
-- **APIs and integration:** REST APIs, microservices and integrations between business systems, including M-Pesa payments.
-- **Technology consulting:** technology roadmaps, architecture reviews and digital transformation advice.
+### Software engineering
+Custom software built around how an organisation actually works: internal tools, client portals, admin dashboards and SaaS products, from the database to the interface. Clients work directly with the engineers, with weekly updates and a shared code repository.
+Good fit for: organisations replacing spreadsheets or off-the-shelf tools that no longer fit.
+Example: [Matakiri admin dashboard](https://www.kayvionlabs.com/projects/matakiri-admin-dashboard-content-management-system)
+
+### AI and machine learning
+Machine learning taken from experiment to a working feature: models that classify or predict from data, natural language processing, computer vision, and the systems that serve those models in a real product. Can be a new AI tool or AI features added to an existing system.
+Good fit for: teams with data they want to turn into predictions or automated decisions.
+Example: [Sonar rock vs mine classifier](https://www.kayvionlabs.com/projects/sonar-rock-vs-mine-ui)
+
+### Websites and web apps
+Landing pages, business websites, online stores and custom web apps that load fast on mobile networks and are built to rank in search. Starting prices: KES 35,000 (landing page), KES 65,000 (business website), KES 95,000 (online store), KES 150,000 (web app or custom system).
+Good fit for: businesses, schools and non-profits that need a professional website or an online service.
+Examples: [Xgene Labs](https://www.kayvionlabs.com/projects/xgene-labs-molecular-diagnostics-website), [Siprosa Foundation](https://www.kayvionlabs.com/projects/siprosa-foundation-educational-non-profit-website), [Harrington & Cole LLP](https://www.kayvionlabs.com/projects/harrington-cole-llp-legal-services-website)
+
+### Data and analytics
+Data an organisation already collects, from its systems, forms and spreadsheets, brought together into dashboards and reports, with forecasting models when needed.
+Good fit for: leadership teams that need clear, up-to-date numbers to make decisions.
+Example: [Matakiri admin dashboard](https://www.kayvionlabs.com/projects/matakiri-admin-dashboard-content-management-system)
+
+### APIs and integration
+Systems connected to each other and to the services customers already use, including M-Pesa payments, WhatsApp and click-to-call, plus REST APIs for internal teams and partners.
+Good fit for: organisations whose systems don't talk to each other, or that need mobile payments.
+Examples: [Xgene Labs (M-Pesa)](https://www.kayvionlabs.com/projects/xgene-labs-molecular-diagnostics-website), [Dantra Limited (WhatsApp)](https://www.kayvionlabs.com/projects/dantra-limited-fmcg-distributor-website), [Ask For Transport Nairobi](https://www.kayvionlabs.com/projects/ask-for-transport-nairobi-booking-service-platform)
+
+### Technology consulting
+Help deciding what to build and how before spending on a build: technology roadmaps, architecture and code reviews, and practical advice on moving paper or manual processes online, from engineers who build and maintain systems every day.
+Good fit for: organisations planning a new system, or unsure whether an existing one is worth keeping.
 
 ## Pricing (Kenya, starting prices)
 

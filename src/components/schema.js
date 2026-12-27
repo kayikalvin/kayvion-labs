@@ -97,7 +97,8 @@ export function serviceListSchema(services) {
         "@type": "Service",
         name: s.title,
         serviceType: s.title,
-        description: s.body,
+        description: [s.body, s.details].filter(Boolean).join(" "),
+        ...(s.forWho && { audience: { "@type": "Audience", audienceType: s.forWho } }),
         url: `${SITE_URL}/#services`,
         provider: { "@id": `${SITE_URL}/#organization` },
         areaServed: [
