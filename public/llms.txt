@@ -1,0 +1,66 @@
+# Kayvion Labs
+
+> Kayvion Labs is a Nairobi, Kenya-based ICT services company that designs and builds software, websites, web apps, AI and machine learning systems, data platforms and APIs for organisations in Kenya and worldwide. It works directly with clients (no account managers) and delivers custom builds rather than selling off-the-shelf products.
+
+- Location: Nairobi, Kenya. Works remotely with clients worldwide.
+- Languages: English and Swahili.
+- Sectors served: healthcare, real estate, transport and logistics, education and EdTech, non-profits, legal services, FMCG distribution, hospitality and fitness.
+- Contact: info@kayvionlabs.com · WhatsApp +254 720 332 844
+- Quote requests are usually answered within one business day.
+
+## Services
+
+- **Software engineering:** enterprise systems, SaaS platforms and full-stack applications built to production standards.
+- **AI and machine learning:** predictive models, NLP pipelines, computer vision and ML inference systems deployed in real products.
+- **Websites and web apps:** high-performance websites, web applications and mobile experiences, built to scale.
+- **Data and analytics:** data pipelines, warehouses, dashboards and forecasting models.
+- **APIs and integration:** REST APIs, microservices and integrations between business systems, including M-Pesa payments.
+- **Technology consulting:** technology roadmaps, architecture reviews and digital transformation advice.
+
+## Pricing (Kenya, starting prices)
+
+- Landing page: from KES 35,000
+- Business website (multi-page): from KES 65,000
+- Online store (e-commerce): from KES 95,000
+- Web app or custom system: from KES 150,000
+
+Engagements are offered in three tiers: Starter (startups and small teams), Growth (scaling organisations, with AI/ML integration, cloud and DevOps and a dedicated project manager) and Enterprise (complex, mission-critical, multi-system work with security, data pipelines and on-site consulting). A custom quote is available at the link below.
+
+## How Kayvion Labs works
+
+- Clients speak directly with the engineers building their system.
+- Weekly updates and shared code repositories, so clients always know where a project stands.
+- Security and compliance are considered from the start of a project.
+- Code is written to be maintained long term.
+
+## Main pages
+
+- [Home](https://www.kayvionlabs.com/): services, approach and contact details
+- [Projects](https://www.kayvionlabs.com/projects): all case studies
+- [Get a quote](https://www.kayvionlabs.com/get-a-quote): prices and the quote request form
+
+## Case studies
+
+- [Xgene Labs: molecular diagnostics website](https://www.kayvionlabs.com/projects/xgene-labs-molecular-diagnostics-website): healthcare. Site for a clinical molecular diagnostics company in Kenya, with a prepaid testing programme using M-Pesa tokens.
+- [Siprosa Foundation: educational non-profit website](https://www.kayvionlabs.com/projects/siprosa-foundation-educational-non-profit-website): education. Site for a Kenyan non-profit running "Futures Green Schools".
+- [Somanasi: tech training and solutions company](https://www.kayvionlabs.com/projects/somanasi-tech-training-solutions-company): EdTech. Course listings (AI, software development, data, cybersecurity) and business services.
+- [DigiMagicTech: computer programming educator](https://www.kayvionlabs.com/projects/digimagictech-computer-programming-educator): EdTech. Programming courses for Kenyan primary and secondary students and teachers.
+- [Harrington & Cole LLP: legal services website](https://www.kayvionlabs.com/projects/harrington-cole-llp-legal-services-website): legal. Practice areas, attorney profiles and consultation requests.
+- [Lumen Estates: real estate website](https://www.kayvionlabs.com/projects/lumen-estates-real-estate-website): real estate. Property listings and enquiries.
+- [Dantra Limited: FMCG distributor website](https://www.kayvionlabs.com/projects/dantra-limited-fmcg-distributor-website): FMCG distribution. Product categories, brand partners and WhatsApp enquiries for a Kenyan distributor.
+- [Ask For Transport Nairobi: booking platform](https://www.kayvionlabs.com/projects/ask-for-transport-nairobi-booking-service-platform): transport. Mobile-first transport requests in Nairobi.
+- [Agape Transport & Logistics: corporate website](https://www.kayvionlabs.com/projects/agape-transport-logistics-company-corporate-website): transport and logistics.
+- [JBM Logistics: corporate website](https://www.kayvionlabs.com/projects/jbm-logistics-corporate-website): transport and logistics.
+- [Transport & logistics freight company website](https://www.kayvionlabs.com/projects/transport-logistics-freight-company-website): transport and logistics.
+- [Matakiri client portal: community organisation website](https://www.kayvionlabs.com/projects/matakiri-client-portal-community-organisation-website): non-profit. Mission, impact stories, donations and volunteering.
+- [Matakiri admin dashboard: content management system](https://www.kayvionlabs.com/projects/matakiri-admin-dashboard-content-management-system): non-profit. Secure dashboard so non-technical staff can update the site and see enquiries.
+- [Sonar rock vs mine classifier](https://www.kayvionlabs.com/projects/sonar-rock-vs-mine-ui): machine learning. Web app that classifies sonar readings as rock or mine with a confidence score.
+- [Gym Sable One: fitness landing page](https://www.kayvionlabs.com/projects/gym-sable-one-fitness-landing-page): fitness. Programmes and membership plans.
+- [The Eleventh Hour: coffee shop demo site (UK)](https://www.kayvionlabs.com/projects/the-eleventh-hour-coffee-shop-demo-site-uk): food and beverage demo site.
+
+## Elsewhere
+
+- [LinkedIn](https://linkedin.com/company/kayvionlabs)
+- [X / Twitter](https://x.com/kayvionlabs)
+- [GitHub](https://github.com/kayvionlabs)
+- [Instagram](https://instagram.com/kayvionlabs)
