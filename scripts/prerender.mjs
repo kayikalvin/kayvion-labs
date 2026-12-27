@@ -207,11 +207,15 @@ async function prerender() {
       };
 
       cleanHtml = keepLastMeta(cleanHtml, 'name=["\']description["\']');
-      cleanHtml = keepLastMeta(cleanHtml, 'property=["\']og:title["\']');
-      cleanHtml = keepLastMeta(cleanHtml, 'property=["\']og:description["\']');
-      cleanHtml = keepLastMeta(cleanHtml, 'property=["\']og:url["\']');
-      cleanHtml = keepLastMeta(cleanHtml, 'name=["\']twitter:title["\']');
-      cleanHtml = keepLastMeta(cleanHtml, 'name=["\']twitter:description["\']');
+      // Every og:* / twitter:* tag that index.html sets AND SEO.jsx sets again.
+      const ogTags = ['title', 'description', 'url', 'type', 'image', 'site_name', 'locale'];
+      const twitterTags = ['title', 'description', 'card', 'image', 'site'];
+      for (const t of ogTags) {
+        cleanHtml = keepLastMeta(cleanHtml, `property=["']og:${t}["']`);
+      }
+      for (const t of twitterTags) {
+        cleanHtml = keepLastMeta(cleanHtml, `name=["']twitter:${t}["']`);
+      }
 
       // Same "last wins" rule for <link rel="canonical">: Helmet appends the
       // per-route canonical after the static default, so keep only that one.
