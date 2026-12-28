@@ -56,7 +56,7 @@ export const SERVICES = [
   //   body: "Threat modelling, penetration testing, compliance, and continuous monitoring. Security that ships with your product, not after.",
   // },
   {
-    id: "06",
+    id: "04",
     title: "Data & Analytics",
     body: "Pipelines, warehouses, dashboards, and forecasting models. From raw logs to decisions your leadership will act on.",
     details:
@@ -65,7 +65,7 @@ export const SERVICES = [
     examples: ["matakiri-admin-dashboard-content-management-system"],
   },
   {
-    id: "07",
+    id: "05",
     title: "API & Integration",
     body: "RESTful APIs, microservices, and enterprise integration that eliminates silos, reduces latency, and unlocks velocity.",
     details:
@@ -84,7 +84,7 @@ export const SERVICES = [
   //   body: "Workflow design and intelligent automation that multiplies throughput. We find the friction and engineer it out.",
   // },
   {
-    id: "09",
+    id: "06",
     title: "Technology Consulting",
     body: "Roadmapping, architecture reviews, digital transformation. Strategic advisory from engineers who have shipped, not just advised.",
     details:
